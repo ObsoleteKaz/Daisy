@@ -7,87 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta property="og:title" content="Hazel: Book your nails"><meta property="og:description" content="Gel, acrylics, pedicures and lashes. Pick a time and request your slot."><meta property="og:image" content="https://obsoletekaz.github.io/Daisy/images/hero.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap">
-<style>
-:root{--bg:#faf3ea;--card:#fffaf3;--ink:#2a1218;--mute:#7d6469;--line:#e9d9c6;--wine:#6b1d2f;--gold:#b8914a;--on:#fff;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "DM Sans",system-ui,sans-serif}
-.w{max-width:520px;margin:0 auto;padding:0 18px}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;max-width:520px;margin:0 auto}
-.logo{color:var(--wine);display:flex;align-items:center;gap:8px;font:600 24px/1 "Cormorant Garamond",serif}
-.logo svg{height:40px;width:auto}
-.logo.l2{font:italic 600 32px/1 "Cormorant Garamond",serif}
-.logo.l4{flex-direction:column;gap:2px;font:500 15px/1 "DM Sans",sans-serif;letter-spacing:.34em;text-transform:uppercase;align-items:flex-start}
-.logo.l4 small{font-size:9px;letter-spacing:.5em;color:var(--gold)}
-.btn{border:0;background:var(--wine);color:var(--on);border-radius:999px;padding:11px 20px;font:600 15px "DM Sans",sans-serif;cursor:pointer;min-height:44px}
-.btn.o{background:transparent;color:var(--wine);border:1.5px solid var(--gold)}
-.hero{background:linear-gradient(160deg,#4a1220,#6b1d2f 55%,#8a2c42);color:#fbeed6;padding:56px 0 48px;text-align:center}
-.hero h1{font:500 clamp(40px,12vw,56px)/1 "Cormorant Garamond",serif;margin:0 0 10px;color:#f1d9a4}
-.hero p{margin:0 auto 24px;max-width:340px;opacity:.9}
-.hero .btn{background:#e2c27e;color:#3b0f1a}
-h2{font:600 30px/1.1 "Cormorant Garamond",serif;margin:0 0 14px;color:var(--wine)}
-section{padding:34px 0}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{aspect-ratio:1;border-radius:18px;display:flex;align-items:flex-end;padding:14px;color:#fff;font:600 22px "Cormorant Garamond",serif;background:linear-gradient(150deg,var(--wine),#a8445a)}
-.tile:nth-child(2){background:linear-gradient(150deg,#8a6a2c,#d4b06a)}.tile:nth-child(3){background:linear-gradient(150deg,#3a1520,#6b1d2f)}.tile:nth-child(4){background:linear-gradient(150deg,#b8914a,#6b1d2f)}
-.g3{grid-template-columns:1fr 1fr 1fr}.cell{aspect-ratio:1;border-radius:14px;display:grid;place-items:center}.cell svg{width:42%;opacity:.55}.cap{font-size:13px;color:var(--mute);margin:10px 0 0}
-.tile{position:relative;overflow:hidden}.tile::before{content:"";position:absolute;inset:0;background:var(--img) center/cover}.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,8,14,.55),transparent 60%)}.tile span{position:relative;z-index:1}
-.hero{position:relative;overflow:hidden}.hero::before{content:"";position:absolute;inset:0;background:url(images/hero.jpg) center/cover;opacity:.35}.hero .w{position:relative}
-.cell{position:relative;overflow:hidden}.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.badge.nt{background:#dbe6f5;color:#1f3a63}
-.sthero{background:linear-gradient(160deg,#4a1220,#6b1d2f);color:#fbeed6;border-radius:22px;padding:22px 20px;margin-bottom:14px;text-align:center}
-.sthero h3{font:500 30px/1.1 "Cormorant Garamond",serif;margin:12px 0 6px;color:#f1d9a4}.sthero p{margin:0 0 14px;opacity:.88;font-size:15px}
-.ref{display:inline-block;border:1.5px dashed #b8914a;border-radius:12px;padding:8px 16px;font:600 20px "DM Sans",sans-serif;letter-spacing:.14em;color:#f1d9a4}
-.steps{display:flex;margin:0 0 14px}.steps div{flex:1;text-align:center;font-size:13px;color:var(--mute);position:relative}
-.steps div::before{content:"";display:block;width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:var(--bg);margin:0 auto 6px;position:relative;z-index:1}
-.steps div::after{content:"";position:absolute;top:6px;left:-50%;width:100%;height:2px;background:var(--line)}.steps div:first-child::after{display:none}
-.steps .done::before{background:var(--wine);border-color:var(--wine)}.steps .done::after,.steps .cur::after{background:var(--wine)}
-.steps .cur::before{border-color:var(--gold);box-shadow:0 0 0 4px #b8914a33}.steps .done,.steps .cur{color:var(--ink);font-weight:600}
-.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.kv:last-child{border:0}.kv span{color:var(--mute)}.kv b{text-align:right}
-.sk{background:linear-gradient(90deg,var(--line) 25%,#f6ecde 50%,var(--line) 75%);background-size:200% 100%;animation:sh 1.2s infinite linear;border-radius:14px;margin-bottom:12px}@keyframes sh{to{background-position:-200% 0}}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}.stat b{display:block;font:600 30px/1 "Cormorant Garamond",serif;color:var(--wine)}.stat small{color:var(--mute);font-size:12px}
-.wk{margin-bottom:18px}.wk .rowd{display:flex;align-items:center;gap:6px;margin-bottom:6px}.wk .dl{flex:0 0 68px;font-size:13px;color:var(--mute)}
-.sl{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:8px 0;font:inherit;font-size:12px;cursor:pointer;color:inherit}
-.sl.b{background:var(--wine);color:#fff;border-color:var(--wine);cursor:default}.sl.x{background:repeating-linear-gradient(45deg,var(--line),var(--line) 4px,transparent 4px,transparent 8px);color:var(--mute)}
-.av{flex:0 0 40px;height:40px;border-radius:50%;background:var(--wine);color:#f1d9a4;display:grid;place-items:center;font:600 20px "Cormorant Garamond",serif}
-.top{display:flex;gap:12px;align-items:center}.top>div:nth-child(2){flex:1}.top small{color:var(--mute)}
-@media (prefers-reduced-motion:reduce){.sk{animation:none}}
-.step{transition:opacity .4s,filter .4s}.step.dim{opacity:.35;filter:blur(1.5px);pointer-events:none}
-.how{display:grid;gap:10px}.how .card{margin:0}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;color:var(--mute);font-size:15px}
-.sticky{position:fixed;right:14px;bottom:calc(104px + env(safe-area-inset-bottom,0px));z-index:8;box-shadow:0 6px 18px rgba(60,10,25,.35)}
-.rv{clip-path:inset(0 0 100% 0);opacity:0;transform:translateY(14px);transition:clip-path .8s cubic-bezier(.2,.7,.2,1),opacity .8s,transform .8s}.rv.in{clip-path:inset(0);opacity:1;transform:none}
-.cell{cursor:zoom-in}.lb{position:fixed;inset:0;background:rgba(25,6,12,.88);z-index:20;display:flex;align-items:center;justify-content:center}.lb img{max-width:92vw;max-height:84vh;border-radius:16px}
-@media (min-width:900px){.how{grid-template-columns:repeat(3,1fr)}}
-@media (prefers-reduced-motion:reduce){.rv{clip-path:none;opacity:1;transform:none;transition:none}.step{transition:none}html{scroll-behavior:auto}}
-@media (min-width:900px){header{max-width:1000px}.w{max-width:1000px}.tiles{grid-template-columns:repeat(4,1fr)}.hero{padding:96px 0 84px}.hero h1{font-size:76px}.hero p{max-width:460px;font-size:18px}#book,#v-status,#v-dash{max-width:520px;margin-left:auto;margin-right:auto}.rev{display:inline-block;width:49%;vertical-align:top}}
-.rev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;font-size:15px}
-.rev b{display:block;margin-top:6px;font-size:13px;color:var(--mute);font-weight:500}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px;font:inherit;color:inherit}
-.chip[aria-pressed="true"]{background:var(--wine);color:var(--on);border-color:var(--wine)}
-.days{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 12px;padding:2px 18px 8px}
-.day{flex:0 0 62px;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:9px 0;text-align:center;cursor:pointer;line-height:1.2;font:inherit;color:inherit}
-.day b{display:block;font:600 22px "Cormorant Garamond",serif}.day small{display:block;color:var(--mute);font-size:12px}
-.day.alt{border-style:dashed}
-.day[aria-pressed="true"]{background:var(--wine);color:var(--on);border-color:var(--wine)}.day[aria-pressed="true"] small{color:inherit;opacity:.85}
-.chip:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
-.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;margin:0 0 12px}
-label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
-input,textarea{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:13px 14px;font:inherit;font-size:16px;color:inherit;margin-bottom:14px}
-button:focus-visible,input:focus{outline:3px solid var(--gold);outline-offset:2px}
-.badge{display:inline-block;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;background:#f3e1b8;color:#5c4210}
-.badge.ok{background:#d9ecd5;color:#21501f}.badge.no{background:#f3d3d3;color:#7a1f1f}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.err{color:#b3261e;font-size:14px;min-height:20px;margin:0 0 8px}
-.draft{position:fixed;left:0;right:0;bottom:0;background:#2a1218;color:#f1d9a4;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;justify-content:center;flex-wrap:wrap;z-index:9;font-size:13px}
-.draft button{border:1px solid #6b4a52;background:transparent;color:inherit;border-radius:10px;padding:7px 10px;font:inherit;cursor:pointer}
-.draft button[aria-pressed="true"]{background:#e2c27e;color:#2a1218;border-color:#e2c27e}
-main{padding-bottom:110px}
-[hidden]{display:none!important}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header><div class="logo" id="logo"></div><button class="btn" data-go="book">Book now</button></header>
@@ -108,33 +28,29 @@ main{padding-bottom:110px}
       <div id="slotWrap" hidden><label>Time</label><div class="chips" id="slots"></div><p class="note" id="slotNote" hidden>Two sessions take back-to-back slots, so only times with two free slots show.</p></div></div>
       <div class="step" data-s="3"><label for="nm">Name</label><input id="nm" autocomplete="name">
       <label for="ph">Phone</label><input id="ph" type="tel" autocomplete="tel">
+      <label for="em">Email (optional)</label><input id="em" type="email" autocomplete="email">
+      <label for="nt">Notes (optional)</label><input id="nt" placeholder="Design ideas, allergies, or the time that suits you">
       <p class="err" id="err" role="alert"></p>
       <button class="btn" id="send" style="width:100%">Request booking</button></div>
     </section>
     <section><h2>Already booked?</h2><div class="card"><button class="btn o" id="fb">Find my booking</button><div id="fbp" hidden style="margin-top:12px"><label for="fr">Reference code</label><input id="fr" placeholder="NB-4K7Q"><label for="fp">Phone number</label><input id="fp" type="tel"><button class="btn" id="fgo">Find</button><p class="err" id="fe"></p></div></div></section>
     <section><h2>Good to know</h2><details><summary>Can I bring a friend?</summary><p>Yes. Add a second session and book back-to-back slots, or book separately.</p></details><details><summary>Can I change my booking?</summary><p>Yes, from your private link, up to 24 hours before. After that, message me on WhatsApp.</p></details><details><summary>Running late?</summary><p>Message me as soon as you can. Placeholder: Hazel will set her late policy.</p></details><details><summary>Do you remove old sets?</summary><p>Yes, choose a soak off when you book.</p></details></section>
-    <section><h2>Find us</h2><div class="card"><b>Tuesday to Saturday</b><br>Sundays and other days by arrangement.<br>Location and map go here.<div class="row"><a class="btn o" id="wa" href="#" style="text-decoration:none;display:inline-flex;align-items:center">WhatsApp</a><a class="btn o" id="ig" href="#" style="text-decoration:none;display:inline-flex;align-items:center">Instagram</a></div></div></section>
+    <section><h2>Find us</h2><div class="card"><b>Tuesday to Saturday</b><br>Sundays and other days by arrangement.<br>Location and map go here.<div class="row"><a class="btn o" id="wa" href="#" style="text-decoration:none;display:inline-flex;align-items:center">WhatsApp</a><a class="btn o" id="ig" href="#" style="text-decoration:none;display:inline-flex;align-items:center">Instagram</a><a class="btn o" id="tt" href="#" hidden style="text-decoration:none;display:inline-flex;align-items:center">TikTok</a></div></div></section>
   </div>
 </div>
 
-<div id="v-status" class="w" hidden style="padding-top:26px">
-  <h2>Your booking</h2><div id="stCard"></div>
-  <p class="note">Keep this link. It works on any phone. Lost it? Use <b>Find my booking</b> with your phone and reference code.</p>
-</div>
-
-<div id="v-dash" class="w" hidden style="padding-top:26px">
-  <div id="dashList"></div>
-</div>
 </main>
 <button class="btn sticky" id="stick" data-go="book">Book now</button>
 
-<div class="draft" id="draft"></div>
 
+
+<script src="config.js"></script>
+<script src="api.js"></script>
 <script>
 var $=function(i){return document.getElementById(i)};
 var SV=["Gel","Acrylic","Pedicure","Lashes"], SLOTS=["10:00","12:00","14:00","16:00"], WORK=[2,3,4,5,6];
 var DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-var BK=[], BLOCK={}, mine=null, S={s1:null,s2:null,two:false,date:null,start:null};
+var DAYS_AHEAD=28,TAKEN={},BK=[], BLOCK={}, mine=null, S={s1:null,s2:null,two:false,date:null,start:null};
 var key=function(d){return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()};
 var fmt=function(d){return DN[d.getDay()]+" "+d.getDate()+" "+MN[d.getMonth()]};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -147,12 +63,11 @@ var LOGOS=[
  function(){return '<svg viewBox="0 0 34 44" fill="none"><path d="M17 2C10 2 5 12 5 24c0 10 5 18 12 18s12-8 12-18C29 12 24 2 17 2Z" stroke="#6b1d2f" stroke-width="2.5"/><path d="M12 14c.6-3 2.2-5.5 4-6.6" stroke="#b8914a" stroke-width="2.5" stroke-linecap="round"/></svg><span>Hazel</span>'},
  function(){return 'Hazel<small>NAILS · LASHES</small>'}
 ];
-function setLogo(n){var e=$("logo");e.className="logo "+(n===1?"l2":n===3?"l4":"");e.innerHTML=LOGOS[n]();Array.prototype.forEach.call($("draft").querySelectorAll("[data-logo]"),function(b){b.setAttribute("aria-pressed",+b.dataset.logo===n)})}
+function setLogo(n){var e=$("logo");e.className="logo "+(n===1?"l2":n===3?"l4":"");e.innerHTML=LOGOS[n]()}
 
 /* views */
-function show(v){["home","status","dash"].forEach(function(n){$("v-"+n).hidden=n!==v});if(v==="home")window.scrollTo(0,0);if(v==="status")renderStatus();if(v==="dash")renderDash();
-  Array.prototype.forEach.call($("draft").querySelectorAll("[data-view]"),function(b){b.setAttribute("aria-pressed",b.dataset.view===v)})}
-document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g){show("home");setTimeout(function(){$("book").scrollIntoView()},30)}});
+function show(){}
+document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g)$("book").scrollIntoView()});
 
 /* chips */
 SV.forEach(function(s){var b=el("button","chip",s);b.type="button";b.setAttribute("aria-pressed","false");b.onclick=function(){S.s1=s;only($("svc"),b)};$("svc").appendChild(b);
@@ -160,90 +75,34 @@ SV.forEach(function(s){var b=el("button","chip",s);b.type="button";b.setAttribut
 $("two").onclick=function(){S.two=!S.two;this.setAttribute("aria-pressed",S.two);$("svc2wrap").hidden=!S.two;$("slotNote").hidden=!S.two;if(!S.two)S.s2=null;drawSlots()};
 
 /* availability */
-function takenIdx(d){var t=[];SLOTS.forEach(function(_,i){if((d.getDate()+i*3)%4===0)t.push(i)});BK.forEach(function(b){if(b.k===key(d)&&b.status!=="Declined"&&b.status!=="Cancelled")b.idx.forEach(function(i){t.push(i)})});for(var q in BLOCK){var p=q.split("|");if(p[0]===key(d))t.push(+p[1])}return t}
+function takenIdx(d){return TAKEN[iso(d)]||[]}
 function drawSlots(){var box=$("slots");box.innerHTML="";if(!S.date)return;var need=S.two?2:1,tk=takenIdx(S.date);
   SLOTS.forEach(function(t,i){var ok=true;for(var j=0;j<need;j++)if(i+j>=SLOTS.length||tk.indexOf(i+j)>-1)ok=false;
     var b=el("button","chip",t);b.type="button";b.disabled=!ok;b.setAttribute("aria-pressed",S.start===i);b.onclick=function(){S.start=i;only(box,b)};box.appendChild(b)})}
 var today=new Date();today.setHours(0,0,0,0);
-for(var n=1;n<=28;n++)(function(){var d=new Date(today);d.setDate(today.getDate()+n);var w=WORK.indexOf(d.getDay())>-1;
+function buildDays(){$("days").innerHTML="";for(var n=1;n<=DAYS_AHEAD;n++)(function(){var d=new Date(today);d.setDate(today.getDate()+n);var w=WORK.indexOf(d.getDay())>-1;
   var b=el("button","day"+(w?"":" alt"));b.type="button";b.setAttribute("aria-pressed","false");[[DN[d.getDay()],"small"],[d.getDate(),"b"],[MN[d.getMonth()],"small"]].forEach(function(x){b.appendChild(el(x[1],"",x[0]))});
-  b.onclick=function(){S.date=d;S.start=w?null:0;only($("days"),b);$("alt").hidden=w;$("slotWrap").hidden=!w;drawSlots()};$("days").appendChild(b)})();
+  b.onclick=function(){S.date=d;S.start=w?null:0;only($("days"),b);$("alt").hidden=w;$("slotWrap").hidden=!w;drawSlots()};$("days").appendChild(b)})()}buildDays();
 
-$("send").onclick=function(){var m="",nm=$("nm").value.trim(),ph=$("ph").value.trim();
+$("send").onclick=function(){var m="",nm=$("nm").value.trim(),ph=$("ph").value.trim(),em=$("em").value.trim(),nt=$("nt").value.trim();
   var w=S.date&&WORK.indexOf(S.date.getDay())>-1;
-  if(!S.s1)m="Choose a service.";else if(S.two&&!S.s2)m="Choose your second session.";else if(!S.date)m="Pick a day.";else if(w&&S.start==null)m="Pick a time.";else if(!nm)m="Add your name.";else if(!ph)m="Add your phone number.";
+  if(!S.s1)m="Choose a service.";else if(S.two&&!S.s2)m="Choose your second session.";else if(!S.date)m="Pick a day.";else if(w&&S.start==null)m="Pick a time.";else if(!w&&!nt)m="Tell me what time suits you in the notes.";else if(!nm)m="Add your name.";else if(!ph)m="Add your phone number.";
   $("err").textContent=m;if(m)return;
-  var idx=w?(S.two?[S.start,S.start+1]:[S.start]):[];
-  var ref="NB-"+Math.random().toString(36).slice(2,6).toUpperCase();
-  mine={ref:ref,name:nm,svc:S.s1+(S.two?" + "+S.s2:""),d:S.date,k:key(S.date),idx:idx,w:w,status:"Pending",time:w?SLOTS[S.start]+(S.two?" (2 slots)":""):"By arrangement"};
-  BK.push(mine);show("status")};
+  var btn=$("send");btn.disabled=true;btn.textContent="Sending…";
+  rpc("create_booking",{p_name:nm,p_phone:ph,p_email:em||null,p_service:S.s1,p_service2:S.two?S.s2:null,p_notes:w?(nt||null):null,p_day:iso(S.date),p_slot:w?S.start:null,p_preferred:w?null:nt}).then(function(r){var row=Array.isArray(r)?r[0]:r;try{localStorage.setItem("hz_token",row.out_token)}catch(e){}location.href="booking.html?t="+row.out_token}).catch(function(e){btn.disabled=false;btn.textContent="Request booking";var M={slot_taken:"Sorry, that time was just taken. Please pick another.",too_many:"Too many requests. Please try again later or message Hazel.",bad_day:"That day isn’t available. Please pick another."};$("err").textContent=M[e.message]||"Something went wrong. Please try again or message Hazel.";if(e.message==="slot_taken"){S.start=null;loadTaken()}})};
 
-function dayOff(n){var d=new Date(today);d.setDate(d.getDate()+n);return d}
-function seed(ref,name,svc,n,idx,status){var d=dayOff(n),w=WORK.indexOf(d.getDay())>-1;BK.push({ref:ref,name:name,svc:svc,d:d,k:key(d),idx:w?idx:[],w:w,status:status,demo:1,time:w?SLOTS[idx[0]]+(idx.length>1?" (2 slots)":""):"By arrangement"})}
-seed("NB-7Q2M","Mercy","Gel",2,[1],"Pending");seed("NB-9X4T","Chikondi + friend","Acrylic ×2",3,[2,3],"Confirmed");seed("NB-3L8D","Tadala","Pedicure",4,[0],"Pending");
-function bcls(st){return st==="Confirmed"?"ok":(st==="Declined"||st==="Cancelled")?"no":st==="New time proposed"?"nt":""}
-function skel(box,hs){box.innerHTML="";hs.forEach(function(h){var d=el("div","sk");d.style.height=h+"px";box.appendChild(d)})}
-function renderStatus(){var c=$("stCard");skel(c,[170,60,200,50]);setTimeout(drawStatus,450)}
-function renderDash(){var c=$("dashList");skel(c,[40,70,160,110,110]);setTimeout(drawDash,450)}
-
-var MSG={"Pending":["Request sent","Hazel will confirm your slot soon. This page updates when she does."],"Confirmed":["You’re booked in","Your slot is held. See you then!"],"New time proposed":["Hazel suggested a new time","Check the details below, then accept or cancel."],"Declined":["That time isn’t available","Please book another time or message Hazel."],"Cancelled":["Booking cancelled","Your slot has been released."]};
-function drawStatus(){var c=$("stCard");c.innerHTML="";
-  if(!mine){c.appendChild(el("div","card","No booking yet. Make one from the home page."));return}
-  var st=mine.status,bad=st==="Declined"||st==="Cancelled";
-  var h=el("div","sthero");h.appendChild(el("span","badge "+bcls(st),st));h.appendChild(el("h3","",MSG[st][0]));h.appendChild(el("p","",MSG[st][1]));h.appendChild(el("div","ref",mine.ref));c.appendChild(h);
-  if(!bad){var sp=el("div","steps"),cl=st==="Confirmed"?["done","done","cur"]:["done","cur",""];["Requested","Confirmed","Appointment"].forEach(function(t,i){sp.appendChild(el("div",cl[i],t))});c.appendChild(sp)}
-  var k=el("div","card");[["Service",mine.svc],["Day",fmt(mine.d)],["Time",mine.time],["Name",mine.name]].forEach(function(r){var row=el("div","kv");row.appendChild(el("span","",r[0]));row.appendChild(el("b","",r[1]));k.appendChild(row)});c.appendChild(k);
-  var row=el("div","row");
-  if(st==="New time proposed"){var ac=el("button","btn","Accept new time");ac.onclick=function(){mine.status="Confirmed";drawStatus()};row.appendChild(ac)}
-  if(!bad){var rs=el("button","btn o","Reschedule");rs.onclick=function(){c.appendChild(el("p","note","Prototype: the client picks a new slot here. Inside 24 hours it says “Message Hazel on WhatsApp instead”."))};row.appendChild(rs);
-    var cn=el("button","btn o","Cancel");cn.onclick=function(){mine.status="Cancelled";drawStatus()};row.appendChild(cn)}
-  var cp=el("button","btn o","Copy link");cp.onclick=function(){try{navigator.clipboard.writeText(location.href.split("#")[0]);cp.textContent="Copied"}catch(e){cp.textContent="Copy failed"}};row.appendChild(cp);
-  if(mine.w&&st==="Confirmed"){var ca=el("button","btn o","Add to calendar");ca.onclick=ics;row.appendChild(ca)}
-  c.appendChild(row);c.appendChild(el("p","note","Changes are free up to 24 hours before. After that, message Hazel on WhatsApp.")).style.marginTop="14px"}
-
-var FILT="Pending";
-function drawDash(){var box=$("dashList");box.innerHTML="";box.appendChild(el("h2","","Hello, Hazel"));
-  var cnt=function(f){return BK.filter(f).length},pend=cnt(function(b){return b.status==="Pending"||b.status==="New time proposed"}),conf=cnt(function(b){return b.status==="Confirmed"}),blk=Object.keys(BLOCK).length;
-  var sg=el("div","stats");[[pend,"Need you"],[conf,"Confirmed"],[blk,"Blocked slots"]].forEach(function(x){var t=el("div","stat");t.appendChild(el("b","",x[0]));t.appendChild(el("small","",x[1]));sg.appendChild(t)});box.appendChild(sg);
-  box.appendChild(el("h2","","This week"));var wk=el("div","wk");
-  for(var n=1;n<=7;n++)(function(n){var d=dayOff(n),w=WORK.indexOf(d.getDay())>-1,r=el("div","rowd");r.appendChild(el("span","dl",fmt(d)));
-    if(!w){r.appendChild(el("span","dl","By arrangement"));r.lastChild.style.flex="1"}
-    else SLOTS.forEach(function(t,i){var kk=key(d)+"|"+i,tk=takenIdx(d).indexOf(i)>-1,b=el("button","sl"+(BLOCK[kk]?" x":tk?" b":""),t);b.type="button";
-      b.onclick=function(){if(BLOCK[kk])delete BLOCK[kk];else if(!tk)BLOCK[kk]=1;else return;drawSlots();drawDash()};r.appendChild(b)});
-    wk.appendChild(r)})(n);box.appendChild(wk);box.appendChild(el("p","cap","Tap a free time to block it. Blocked times disappear for clients.")).style.margin="-8px 0 18px";
-  var fc=el("div","chips");["Pending","Upcoming","All"].forEach(function(f){var b=el("button","chip",f);b.type="button";b.setAttribute("aria-pressed",f===FILT);b.onclick=function(){FILT=f;drawDash()};fc.appendChild(b)});box.appendChild(fc);
-  var L=BK.filter(function(b){return FILT==="All"||(FILT==="Pending"?(b.status==="Pending"||b.status==="New time proposed"):b.status==="Confirmed")});
-  if(!L.length)box.appendChild(el("div","card","Nothing here right now."));
-  L.forEach(function(b){var c=el("div","card"),t=el("div","top"),av=el("div","av",b.name.charAt(0)),mid=el("div","");mid.appendChild(el("b","",b.name+" · "+b.svc));mid.appendChild(el("br"));mid.appendChild(el("small","",fmt(b.d)+" · "+b.time+" · "+b.ref));
-    t.appendChild(av);t.appendChild(mid);t.appendChild(el("span","badge "+bcls(b.status),b.status));c.appendChild(t);
-    var r=el("div","row");
-    if(b.status==="Pending"){var ac=el("button","btn","Accept");ac.onclick=function(){b.status="Confirmed";drawDash()};r.appendChild(ac)}
-    if(b.status==="Pending"||b.status==="Confirmed"){var nt=el("button","btn o",b.status==="Pending"?"New time":"Move");nt.onclick=function(){picker(b,c,r)};r.appendChild(nt)}
-    if(b.status==="Pending"){var dc=el("button","btn o","Decline");dc.onclick=function(){b.status="Declined";drawDash()};r.appendChild(dc)}
-    if(b.status==="New time proposed")r.appendChild(el("small","","Waiting for the client to accept"));
-    c.appendChild(r);box.appendChild(c)})}
-function picker(b,c,r){if(c.querySelector(".pk"))return;var p=el("div","chips pk");p.style.marginTop="10px";var tk=takenIdx(b.d);
-  SLOTS.forEach(function(t,i){if(tk.indexOf(i)>-1)return;var x=el("button","chip",t);x.type="button";x.onclick=function(){b.idx=[i];b.time=t;b.w=true;b.k=key(b.d);if(b.status==="Pending")b.status="New time proposed";drawDash()};p.appendChild(x)});
-  if(!p.children.length)p.appendChild(el("small","","No free slots that day."));c.appendChild(p)}
-
-/* draft bar */
-[["Logo 1","0"],["2","1"],["3","2"],["4","3"]].forEach(function(l,i){var b=el("button","",l[0]);b.dataset.logo=i;b.onclick=function(){setLogo(i)};$("draft").appendChild(b)});
-[["Site","home"],["Status","status"],["Dashboard","dash"]].forEach(function(v){var b=el("button","",v[0]);b.dataset.view=v[1];b.onclick=function(){show(v[1])};$("draft").appendChild(b)});
-var GR=["#6b1d2f,#a8445a","#b8914a,#e6cf9a","#3a1520,#6b1d2f","#8a2c42,#d4b06a","#4a1220,#b8914a","#a8445a,#f1d9a4"];
-GR.forEach(function(g,i){var c=el("div","cell");c.style.background="linear-gradient(150deg,"+g+")";c.innerHTML='<svg viewBox="0 0 34 44" fill="none"><path d="M17 2C10 2 5 12 5 24c0 10 5 18 12 18s12-8 12-18C29 12 24 2 17 2Z" stroke="#fff" stroke-width="2.5"/></svg>';var im=new Image();im.alt="";im.src="images/gallery-"+(i+1)+".jpg";im.onload=function(){c.querySelector("svg").style.display="none";c.appendChild(im)};$("gal").appendChild(c)});
-setLogo(0);show("home");
+setLogo(2);
 /* ---- extras ---- */
-var WA_NUMBER="",IG_HANDLE="";
+var WA_NUMBER=CFG.WA,IG_HANDLE=CFG.IG,TT_HANDLE=CFG.TT;
+$("tt").hidden=!TT_HANDLE;if(TT_HANDLE)$("tt").href="https://www.tiktok.com/@"+TT_HANDLE;
 $("wa").href=WA_NUMBER?"https://wa.me/"+WA_NUMBER:"#";$("ig").href=IG_HANDLE?"https://instagram.com/"+IG_HANDLE:"#";
-function ics(){var d=mine.d,h=parseInt(mine.time),p=function(n){return(n<10?"0":"")+n},ds=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate()),st=ds+"T"+p(h)+"0000",en=ds+"T"+p(h+(mine.idx.length>1?4:2))+"0000";
- var t=["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","UID:"+mine.ref+"@hazel","DTSTAMP:"+st,"DTSTART:"+st,"DTEND:"+en,"SUMMARY:Nails with Hazel ("+mine.svc+")","END:VEVENT","END:VCALENDAR"].join("\r\n");
- var a=document.createElement("a");a.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(t);a.download="hazel-booking.ics";a.click()}
 $("fb").onclick=function(){$("fbp").hidden=!$("fbp").hidden};
-$("fgo").onclick=function(){var f=BK.filter(function(b){return b.ref===$("fr").value.trim().toUpperCase()})[0];if(f){mine=f;show("status")}else $("fe").textContent="No booking found with that code. (Prototype only finds bookings made in this visit.)"};
+$("fgo").onclick=function(){$("fe").textContent="";rpc("find_booking",{p_ref:$("fr").value,p_phone:$("fp").value}).then(function(t){if(t){try{localStorage.setItem("hz_token",t)}catch(e){}location.href="booking.html?t="+t}else $("fe").textContent="No booking found. Check the code and phone number."}).catch(function(e){$("fe").textContent=e.message==="too_many"?"Too many tries. Please wait a few minutes.":"Something went wrong. Please try again."})};
+try{var tk=localStorage.getItem("hz_token");if(tk){var va=el("a","btn","View my last booking");va.href="booking.html?t="+tk;va.style.cssText="text-decoration:none;display:inline-flex;align-items:center;margin-left:8px";$("fb").parentNode.insertBefore(va,$("fbp"))}}catch(e){}
 
 /* sticky button */
 var cur="home",bv=false;function sync(){$("stick").hidden=bv||cur!=="home"}
-var _show=show;show=function(v){cur=v;_show(v);sync()};
+
 if(window.IntersectionObserver){new IntersectionObserver(function(e){bv=e[0].isIntersecting;sync()}).observe($("book"))}
 
 /* staged focus */
@@ -270,6 +129,13 @@ function reveal(){tick=false;var h=innerHeight*0.92;rvEls=rvEls.filter(function(
 function req(){if(!tick){tick=true;requestAnimationFrame(reveal)}}
 addEventListener("scroll",req,{passive:true});addEventListener("resize",req);addEventListener("load",req);reveal();setTimeout(reveal,400);
 setTimeout(function(){rvEls.forEach(function(x){if(x.getBoundingClientRect().top<innerHeight*2)x.classList.add("in")})},3000);
+
+/* ---- live data ---- */
+function p2(n){return(n<10?"0":"")+n}
+function iso(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
+function loadTaken(){var a=new Date(today);a.setDate(a.getDate()+1);var b=new Date(today);b.setDate(b.getDate()+DAYS_AHEAD);
+  return rpc("get_taken",{p_from:iso(a),p_to:iso(b)}).then(function(rows){TAKEN={};rows.forEach(function(x){(TAKEN[x.day]=TAKEN[x.day]||[]).push(x.slot)});drawSlots()}).catch(function(){})}
+rpc("get_settings").then(function(r){var x=r&&r[0];if(x){SLOTS=x.slot_times;WORK=x.work_days;DAYS_AHEAD=x.days_ahead;buildDays()}}).catch(function(){}).then(loadTaken);
 </script>
 </body>
 </html>
