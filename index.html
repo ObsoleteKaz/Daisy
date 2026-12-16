@@ -214,11 +214,13 @@ $("gal").addEventListener("click",function(e){var c=e.target.closest(".cell"),im
  o.onclick=close;document.addEventListener("keydown",function k(ev){if(ev.key==="Escape"){close();document.removeEventListener("keydown",k)}});
  b.decode().catch(function(){}).then(function(){if(reduce||!b.animate)return;var f=b.getBoundingClientRect();b.animate([{transform:"translate("+(r.left+r.width/2-f.left-f.width/2)+"px,"+(r.top+r.height/2-f.top-f.height/2)+"px) scale("+r.width/f.width+")"},{transform:"none"}],{duration:380,easing:"cubic-bezier(.2,.7,.2,1)"})})});
 
-/* masked scroll reveal */
-var rvEls=document.querySelectorAll(".tile,.cell,section>h2,.rev,.how .card,details");
-if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.15});
- Array.prototype.forEach.call(rvEls,function(x){x.classList.add("rv");io.observe(x)})}
-
+/* masked scroll reveal (scroll-position based, no observer) */
+var rvEls=Array.prototype.slice.call(document.querySelectorAll(".tile,.cell,section>h2,.rev,.how .card,details")),tick=false;
+rvEls.forEach(function(x){x.classList.add("rv")});
+function reveal(){tick=false;var h=innerHeight*0.92;rvEls=rvEls.filter(function(x){if(x.getBoundingClientRect().top<h){x.classList.add("in");return false}return true})}
+function req(){if(!tick){tick=true;requestAnimationFrame(reveal)}}
+addEventListener("scroll",req,{passive:true});addEventListener("resize",req);addEventListener("load",req);reveal();setTimeout(reveal,400);
+setTimeout(function(){rvEls.forEach(function(x){if(x.getBoundingClientRect().top<innerHeight*2)x.classList.add("in")})},3000);
 </script>
 </body>
 </html>
