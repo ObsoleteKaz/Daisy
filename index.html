@@ -35,6 +35,24 @@ section{padding:34px 0}
 .tile{position:relative;overflow:hidden}.tile::before{content:"";position:absolute;inset:0;background:var(--img) center/cover}.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,8,14,.55),transparent 60%)}.tile span{position:relative;z-index:1}
 .hero{position:relative;overflow:hidden}.hero::before{content:"";position:absolute;inset:0;background:url(images/hero.jpg) center/cover;opacity:.35}.hero .w{position:relative}
 .cell{position:relative;overflow:hidden}.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.badge.nt{background:#dbe6f5;color:#1f3a63}
+.sthero{background:linear-gradient(160deg,#4a1220,#6b1d2f);color:#fbeed6;border-radius:22px;padding:22px 20px;margin-bottom:14px;text-align:center}
+.sthero h3{font:500 30px/1.1 "Cormorant Garamond",serif;margin:12px 0 6px;color:#f1d9a4}.sthero p{margin:0 0 14px;opacity:.88;font-size:15px}
+.ref{display:inline-block;border:1.5px dashed #b8914a;border-radius:12px;padding:8px 16px;font:600 20px "DM Sans",sans-serif;letter-spacing:.14em;color:#f1d9a4}
+.steps{display:flex;margin:0 0 14px}.steps div{flex:1;text-align:center;font-size:13px;color:var(--mute);position:relative}
+.steps div::before{content:"";display:block;width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:var(--bg);margin:0 auto 6px;position:relative;z-index:1}
+.steps div::after{content:"";position:absolute;top:6px;left:-50%;width:100%;height:2px;background:var(--line)}.steps div:first-child::after{display:none}
+.steps .done::before{background:var(--wine);border-color:var(--wine)}.steps .done::after,.steps .cur::after{background:var(--wine)}
+.steps .cur::before{border-color:var(--gold);box-shadow:0 0 0 4px #b8914a33}.steps .done,.steps .cur{color:var(--ink);font-weight:600}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.kv:last-child{border:0}.kv span{color:var(--mute)}.kv b{text-align:right}
+.sk{background:linear-gradient(90deg,var(--line) 25%,#f6ecde 50%,var(--line) 75%);background-size:200% 100%;animation:sh 1.2s infinite linear;border-radius:14px;margin-bottom:12px}@keyframes sh{to{background-position:-200% 0}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}.stat b{display:block;font:600 30px/1 "Cormorant Garamond",serif;color:var(--wine)}.stat small{color:var(--mute);font-size:12px}
+.wk{margin-bottom:18px}.wk .rowd{display:flex;align-items:center;gap:6px;margin-bottom:6px}.wk .dl{flex:0 0 68px;font-size:13px;color:var(--mute)}
+.sl{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:8px 0;font:inherit;font-size:12px;cursor:pointer;color:inherit}
+.sl.b{background:var(--wine);color:#fff;border-color:var(--wine);cursor:default}.sl.x{background:repeating-linear-gradient(45deg,var(--line),var(--line) 4px,transparent 4px,transparent 8px);color:var(--mute)}
+.av{flex:0 0 40px;height:40px;border-radius:50%;background:var(--wine);color:#f1d9a4;display:grid;place-items:center;font:600 20px "Cormorant Garamond",serif}
+.top{display:flex;gap:12px;align-items:center}.top>div:nth-child(2){flex:1}.top small{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
 .step{transition:opacity .4s,filter .4s}.step.dim{opacity:.35;filter:blur(1.5px);pointer-events:none}
 .how{display:grid;gap:10px}.how .card{margin:0}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;color:var(--mute);font-size:15px}
@@ -100,12 +118,12 @@ main{padding-bottom:110px}
 </div>
 
 <div id="v-status" class="w" hidden style="padding-top:26px">
-  <h2>Your booking</h2><div class="card" id="stCard"></div>
+  <h2>Your booking</h2><div id="stCard"></div>
   <p class="note">Keep this link. It works on any phone. Lost it? Use <b>Find my booking</b> with your phone and reference code.</p>
 </div>
 
 <div id="v-dash" class="w" hidden style="padding-top:26px">
-  <h2>Her dashboard</h2><p class="note">Demo data. Actions here update the client’s status page.</p><div id="dashList"></div>
+  <div id="dashList"></div>
 </div>
 </main>
 <button class="btn sticky" id="stick" data-go="book">Book now</button>
@@ -116,7 +134,7 @@ main{padding-bottom:110px}
 var $=function(i){return document.getElementById(i)};
 var SV=["Gel","Acrylic","Pedicure","Lashes"], SLOTS=["10:00","12:00","14:00","16:00"], WORK=[2,3,4,5,6];
 var DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-var BK=[], mine=null, S={s1:null,s2:null,two:false,date:null,start:null};
+var BK=[], BLOCK={}, mine=null, S={s1:null,s2:null,two:false,date:null,start:null};
 var key=function(d){return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()};
 var fmt=function(d){return DN[d.getDay()]+" "+d.getDate()+" "+MN[d.getMonth()]};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -142,7 +160,7 @@ SV.forEach(function(s){var b=el("button","chip",s);b.type="button";b.setAttribut
 $("two").onclick=function(){S.two=!S.two;this.setAttribute("aria-pressed",S.two);$("svc2wrap").hidden=!S.two;$("slotNote").hidden=!S.two;if(!S.two)S.s2=null;drawSlots()};
 
 /* availability */
-function takenIdx(d){var t=[];SLOTS.forEach(function(_,i){if((d.getDate()+i*3)%4===0)t.push(i)});BK.forEach(function(b){if(b.k===key(d)&&b.status!=="Declined"&&b.status!=="Cancelled")b.idx.forEach(function(i){t.push(i)})});return t}
+function takenIdx(d){var t=[];SLOTS.forEach(function(_,i){if((d.getDate()+i*3)%4===0)t.push(i)});BK.forEach(function(b){if(b.k===key(d)&&b.status!=="Declined"&&b.status!=="Cancelled")b.idx.forEach(function(i){t.push(i)})});for(var q in BLOCK){var p=q.split("|");if(p[0]===key(d))t.push(+p[1])}return t}
 function drawSlots(){var box=$("slots");box.innerHTML="";if(!S.date)return;var need=S.two?2:1,tk=takenIdx(S.date);
   SLOTS.forEach(function(t,i){var ok=true;for(var j=0;j<need;j++)if(i+j>=SLOTS.length||tk.indexOf(i+j)>-1)ok=false;
     var b=el("button","chip",t);b.type="button";b.disabled=!ok;b.setAttribute("aria-pressed",S.start===i);b.onclick=function(){S.start=i;only(box,b)};box.appendChild(b)})}
@@ -160,22 +178,53 @@ $("send").onclick=function(){var m="",nm=$("nm").value.trim(),ph=$("ph").value.t
   mine={ref:ref,name:nm,svc:S.s1+(S.two?" + "+S.s2:""),d:S.date,k:key(S.date),idx:idx,w:w,status:"Pending",time:w?SLOTS[S.start]+(S.two?" (2 slots)":""):"By arrangement"};
   BK.push(mine);show("status")};
 
-function renderStatus(){var c=$("stCard");c.innerHTML="";if(!mine){c.textContent="No booking yet. Make one on the home page.";return}
-  var cls=mine.status==="Confirmed"?"ok":(mine.status==="Declined"||mine.status==="Cancelled")?"no":"";
-  c.appendChild(el("span","badge "+cls,mine.status));
-  [["Reference",mine.ref],["Service",mine.svc],["Day",fmt(mine.d)],["Time",mine.time],["Name",mine.name]].forEach(function(r){var p=el("p","",r[0]+": ");p.style.margin="8px 0 0";p.appendChild(el("b","",r[1]));c.appendChild(p)});
-  var row=el("div","row");var rs=el("button","btn o","Reschedule");rs.onclick=function(){c.appendChild(el("p","note","Prototype: here the client picks a new slot. Inside 24 hours it would say “Message me on WhatsApp instead”."))};
-  var cn=el("button","btn o","Cancel");cn.onclick=function(){mine.status="Cancelled";renderStatus()};row.appendChild(rs);row.appendChild(cn);
-  var cp=el("button","btn o","Copy link");cp.onclick=function(){try{navigator.clipboard.writeText(location.href.split("#")[0]);cp.textContent="Copied"}catch(e){cp.textContent="Copy failed"}};row.appendChild(cp);
-  if(mine.w){var ca=el("button","btn o","Add to calendar");ca.onclick=ics;row.appendChild(ca)}
-  c.appendChild(row)}
+function dayOff(n){var d=new Date(today);d.setDate(d.getDate()+n);return d}
+function seed(ref,name,svc,n,idx,status){var d=dayOff(n),w=WORK.indexOf(d.getDay())>-1;BK.push({ref:ref,name:name,svc:svc,d:d,k:key(d),idx:w?idx:[],w:w,status:status,demo:1,time:w?SLOTS[idx[0]]+(idx.length>1?" (2 slots)":""):"By arrangement"})}
+seed("NB-7Q2M","Mercy","Gel",2,[1],"Pending");seed("NB-9X4T","Chikondi + friend","Acrylic ×2",3,[2,3],"Confirmed");seed("NB-3L8D","Tadala","Pedicure",4,[0],"Pending");
+function bcls(st){return st==="Confirmed"?"ok":(st==="Declined"||st==="Cancelled")?"no":st==="New time proposed"?"nt":""}
+function skel(box,hs){box.innerHTML="";hs.forEach(function(h){var d=el("div","sk");d.style.height=h+"px";box.appendChild(d)})}
+function renderStatus(){var c=$("stCard");skel(c,[170,60,200,50]);setTimeout(drawStatus,450)}
+function renderDash(){var c=$("dashList");skel(c,[40,70,160,110,110]);setTimeout(drawDash,450)}
 
-function renderDash(){var box=$("dashList");box.innerHTML="";
-  var all=[{ref:"NB-7Q2M",name:"Mercy",svc:"Gel",d:new Date(today.getTime()+2*864e5),time:"12:00",status:"Pending",demo:1},{ref:"NB-9X4T",name:"Chikondi + friend",svc:"Acrylic ×2",d:new Date(today.getTime()+3*864e5),time:"14:00",status:"Confirmed",demo:1}].concat(BK);
-  all.forEach(function(b){var c=el("div","card");c.appendChild(el("span","badge "+(b.status==="Confirmed"?"ok":(b.status==="Declined"||b.status==="Cancelled")?"no":""),b.status));
-    c.appendChild(el("p","",""));var p=c.lastChild;p.style.margin="8px 0 0";p.innerHTML="<b></b><br>";p.firstChild.textContent=b.name+" · "+b.svc;p.appendChild(document.createTextNode(fmt(b.d)+" · "+b.time+" · "+b.ref));
-    if(b.status==="Pending"){var r=el("div","row");[["Accept","Confirmed"],["New time","Pending"],["Decline","Declined"]].forEach(function(a){var x=el("button","btn"+(a[0]==="Accept"?"":" o"),a[0]);x.onclick=function(){if(a[0]==="New time"){c.appendChild(el("p","note","Prototype: she picks a new slot and the client sees “New time proposed”."));return}b.status=a[1];renderDash()};r.appendChild(x)});c.appendChild(r)}
-    box.appendChild(c)})}
+var MSG={"Pending":["Request sent","Hazel will confirm your slot soon. This page updates when she does."],"Confirmed":["You’re booked in","Your slot is held. See you then!"],"New time proposed":["Hazel suggested a new time","Check the details below, then accept or cancel."],"Declined":["That time isn’t available","Please book another time or message Hazel."],"Cancelled":["Booking cancelled","Your slot has been released."]};
+function drawStatus(){var c=$("stCard");c.innerHTML="";
+  if(!mine){c.appendChild(el("div","card","No booking yet. Make one from the home page."));return}
+  var st=mine.status,bad=st==="Declined"||st==="Cancelled";
+  var h=el("div","sthero");h.appendChild(el("span","badge "+bcls(st),st));h.appendChild(el("h3","",MSG[st][0]));h.appendChild(el("p","",MSG[st][1]));h.appendChild(el("div","ref",mine.ref));c.appendChild(h);
+  if(!bad){var sp=el("div","steps"),cl=st==="Confirmed"?["done","done","cur"]:["done","cur",""];["Requested","Confirmed","Appointment"].forEach(function(t,i){sp.appendChild(el("div",cl[i],t))});c.appendChild(sp)}
+  var k=el("div","card");[["Service",mine.svc],["Day",fmt(mine.d)],["Time",mine.time],["Name",mine.name]].forEach(function(r){var row=el("div","kv");row.appendChild(el("span","",r[0]));row.appendChild(el("b","",r[1]));k.appendChild(row)});c.appendChild(k);
+  var row=el("div","row");
+  if(st==="New time proposed"){var ac=el("button","btn","Accept new time");ac.onclick=function(){mine.status="Confirmed";drawStatus()};row.appendChild(ac)}
+  if(!bad){var rs=el("button","btn o","Reschedule");rs.onclick=function(){c.appendChild(el("p","note","Prototype: the client picks a new slot here. Inside 24 hours it says “Message Hazel on WhatsApp instead”."))};row.appendChild(rs);
+    var cn=el("button","btn o","Cancel");cn.onclick=function(){mine.status="Cancelled";drawStatus()};row.appendChild(cn)}
+  var cp=el("button","btn o","Copy link");cp.onclick=function(){try{navigator.clipboard.writeText(location.href.split("#")[0]);cp.textContent="Copied"}catch(e){cp.textContent="Copy failed"}};row.appendChild(cp);
+  if(mine.w&&st==="Confirmed"){var ca=el("button","btn o","Add to calendar");ca.onclick=ics;row.appendChild(ca)}
+  c.appendChild(row);c.appendChild(el("p","note","Changes are free up to 24 hours before. After that, message Hazel on WhatsApp.")).style.marginTop="14px"}
+
+var FILT="Pending";
+function drawDash(){var box=$("dashList");box.innerHTML="";box.appendChild(el("h2","","Hello, Hazel"));
+  var cnt=function(f){return BK.filter(f).length},pend=cnt(function(b){return b.status==="Pending"||b.status==="New time proposed"}),conf=cnt(function(b){return b.status==="Confirmed"}),blk=Object.keys(BLOCK).length;
+  var sg=el("div","stats");[[pend,"Need you"],[conf,"Confirmed"],[blk,"Blocked slots"]].forEach(function(x){var t=el("div","stat");t.appendChild(el("b","",x[0]));t.appendChild(el("small","",x[1]));sg.appendChild(t)});box.appendChild(sg);
+  box.appendChild(el("h2","","This week"));var wk=el("div","wk");
+  for(var n=1;n<=7;n++)(function(n){var d=dayOff(n),w=WORK.indexOf(d.getDay())>-1,r=el("div","rowd");r.appendChild(el("span","dl",fmt(d)));
+    if(!w){r.appendChild(el("span","dl","By arrangement"));r.lastChild.style.flex="1"}
+    else SLOTS.forEach(function(t,i){var kk=key(d)+"|"+i,tk=takenIdx(d).indexOf(i)>-1,b=el("button","sl"+(BLOCK[kk]?" x":tk?" b":""),t);b.type="button";
+      b.onclick=function(){if(BLOCK[kk])delete BLOCK[kk];else if(!tk)BLOCK[kk]=1;else return;drawSlots();drawDash()};r.appendChild(b)});
+    wk.appendChild(r)})(n);box.appendChild(wk);box.appendChild(el("p","cap","Tap a free time to block it. Blocked times disappear for clients.")).style.margin="-8px 0 18px";
+  var fc=el("div","chips");["Pending","Upcoming","All"].forEach(function(f){var b=el("button","chip",f);b.type="button";b.setAttribute("aria-pressed",f===FILT);b.onclick=function(){FILT=f;drawDash()};fc.appendChild(b)});box.appendChild(fc);
+  var L=BK.filter(function(b){return FILT==="All"||(FILT==="Pending"?(b.status==="Pending"||b.status==="New time proposed"):b.status==="Confirmed")});
+  if(!L.length)box.appendChild(el("div","card","Nothing here right now."));
+  L.forEach(function(b){var c=el("div","card"),t=el("div","top"),av=el("div","av",b.name.charAt(0)),mid=el("div","");mid.appendChild(el("b","",b.name+" · "+b.svc));mid.appendChild(el("br"));mid.appendChild(el("small","",fmt(b.d)+" · "+b.time+" · "+b.ref));
+    t.appendChild(av);t.appendChild(mid);t.appendChild(el("span","badge "+bcls(b.status),b.status));c.appendChild(t);
+    var r=el("div","row");
+    if(b.status==="Pending"){var ac=el("button","btn","Accept");ac.onclick=function(){b.status="Confirmed";drawDash()};r.appendChild(ac)}
+    if(b.status==="Pending"||b.status==="Confirmed"){var nt=el("button","btn o",b.status==="Pending"?"New time":"Move");nt.onclick=function(){picker(b,c,r)};r.appendChild(nt)}
+    if(b.status==="Pending"){var dc=el("button","btn o","Decline");dc.onclick=function(){b.status="Declined";drawDash()};r.appendChild(dc)}
+    if(b.status==="New time proposed")r.appendChild(el("small","","Waiting for the client to accept"));
+    c.appendChild(r);box.appendChild(c)})}
+function picker(b,c,r){if(c.querySelector(".pk"))return;var p=el("div","chips pk");p.style.marginTop="10px";var tk=takenIdx(b.d);
+  SLOTS.forEach(function(t,i){if(tk.indexOf(i)>-1)return;var x=el("button","chip",t);x.type="button";x.onclick=function(){b.idx=[i];b.time=t;b.w=true;b.k=key(b.d);if(b.status==="Pending")b.status="New time proposed";drawDash()};p.appendChild(x)});
+  if(!p.children.length)p.appendChild(el("small","","No free slots that day."));c.appendChild(p)}
 
 /* draft bar */
 [["Logo 1","0"],["2","1"],["3","2"],["4","3"]].forEach(function(l,i){var b=el("button","",l[0]);b.dataset.logo=i;b.onclick=function(){setLogo(i)};$("draft").appendChild(b)});
