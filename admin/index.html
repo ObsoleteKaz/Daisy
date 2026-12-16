@@ -17,7 +17,7 @@ var $=function(i){return document.getElementById(i)};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 $("logo").innerHTML='<svg viewBox="0 0 34 44" fill="none"><path d="M17 2C10 2 5 12 5 24c0 10 5 18 12 18s12-8 12-18C29 12 24 2 17 2Z" stroke="#6b1d2f" stroke-width="2.5"/><path d="M12 14c.6-3 2.2-5.5 4-6.6" stroke="#b8914a" stroke-width="2.5" stroke-linecap="round"/></svg><span>Hazel admin</span>';
 var DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-var SL=["10:00","12:00","14:00","16:00"],WK=[2,3,4,5,6],DATA={b:[],h:[]},FILT="Pending",CLEAN_DAYS=7,cleaned=false,A=null;
+var SL=["10:00","12:00","14:00","16:00"],WK=[2,3,4,5,6],DATA={b:[],h:[]},FILT="Pending",CLEAN_DAYS=7,cleaned=false,A=null,HIST=30,TAB="Bookings",WOFF=0;
 try{A=JSON.parse(localStorage.getItem("hz_admin"))}catch(e){}
 function p2(n){return(n<10?"0":"")+n}
 function iso(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
@@ -64,19 +64,18 @@ function picker(b,card,label,fn){if(card.querySelector(".pk"))return;var p=el("d
   if(!p.children.length)p.appendChild(el("small","","No free slots that day."));card.appendChild(p)}
 
 function draw(){var c=$("app");c.innerHTML="";$("out").hidden=false;
-  var pend=DATA.b.filter(function(b){return b.status==="Pending"||b.status==="New time proposed"}),today=t0();
+  var pend=DATA.b.filter(function(b){return b.status==="Pending"||b.status==="New time proposed"}),today=t0(),lim7=(function(){var d=t0();d.setDate(d.getDate()-CLEAN_DAYS);return d})();
   document.title=(pend.length?"("+pend.length+") ":"")+"Hazel admin";
-  c.appendChild(el("h2","","Hello, Hazel"));
+  c.appendChild(el("h2","","Hello, Hazel"));var tb=el("div","tabs");["Bookings","Settings"].forEach(function(t){var b=el("button","tab",t);b.type="button";b.setAttribute("aria-pressed",t===TAB);b.onclick=function(){TAB=t;draw()};tb.appendChild(b)});c.appendChild(tb);if(TAB==="Settings"){settings(c,today);return}
   var sg=el("div","stats");[[pend.length,"Need you"],[DATA.b.filter(function(b){return b.status==="Confirmed"&&pd(b.day)>=today}).length,"Upcoming"],[DATA.h.filter(function(h){return !h.booking_id}).length,"Blocked slots"]].forEach(function(x){var t=el("div","stat");t.appendChild(el("b","",x[0]));t.appendChild(el("small","",x[1]));sg.appendChild(t)});c.appendChild(sg);
-  c.appendChild(el("h2","","This week"));var wk=el("div","wk");
-  for(var n=0;n<7;n++)(function(n){var d=new Date(today);d.setDate(d.getDate()+n);var w=WK.indexOf(d.getDay())>-1,r=el("div","rowd");r.appendChild(el("span","dl",fmt(d)));
-    if(!w){var a=el("span","dl","By arrangement");a.style.flex="1";r.appendChild(a)}
-    else SL.forEach(function(t,i){var h=DATA.h.filter(function(x){return x.day===iso(d)&&x.slot===i})[0],b=el("button","sl"+(h?(h.booking_id?" b":" x"):""),t);b.type="button";
-      b.onclick=function(){if(h&&h.booking_id)return;act(rpc(h?"admin_unblock":"admin_block",{p_day:iso(d),p_slot:i}))};r.appendChild(b)});
-    wk.appendChild(r)})(n);c.appendChild(wk);var cap=el("p","cap","Tap a free time to block it, tap a blocked time to open it again. Blocked times disappear for clients.");cap.style.margin="-8px 0 18px";c.appendChild(cap);
-  var fc=el("div","chips");["Pending","Upcoming","All"].forEach(function(f){var b=el("button","chip",f);b.type="button";b.setAttribute("aria-pressed",f===FILT);b.onclick=function(){FILT=f;draw()};fc.appendChild(b)});c.appendChild(fc);
-  var L=DATA.b.filter(function(b){return FILT==="All"||(FILT==="Pending"?(b.status==="Pending"||b.status==="New time proposed"):(b.status==="Confirmed"&&pd(b.day)>=today))});
-  if(FILT==="All")L=L.slice().reverse();
+  
+  var fc=el("div","chips");["Pending","Upcoming","History"].forEach(function(f){var b=el("button","chip",f);b.type="button";b.setAttribute("aria-pressed",f===FILT);b.onclick=function(){FILT=f;draw()};fc.appendChild(b)});c.appendChild(fc);
+  var lo=new Date(today);lo.setDate(lo.getDate()-HIST);
+  var L=DATA.b.filter(function(b){var d=pd(b.day),gone=b.status==="Declined"||b.status==="Cancelled";
+    if(FILT==="Pending")return b.status==="Pending"||b.status==="New time proposed";
+    if(FILT==="Upcoming")return b.status==="Confirmed"&&d>=today;
+    return (d<today||gone)&&d>=lo});
+  if(FILT==="History")L=L.slice().reverse();
   if(!L.length)c.appendChild(el("div","card","Nothing here right now."));
   L.forEach(function(b){var k=el("div","card"),t=el("div","top"),mid=el("div","");
     mid.appendChild(el("b","",b.name+" · "+b.service+(b.service2?" + "+b.service2:"")));mid.appendChild(el("br"));mid.appendChild(el("small","",fmt(pd(b.day))+" · "+tl(b)+" · "+b.ref));
@@ -87,13 +86,26 @@ function draw(){var c=$("app");c.innerHTML="";$("out").hidden=false;
     if(b.email)info.appendChild(document.createTextNode(" · "+b.email));
     if(b.notes)info.appendChild(document.createTextNode(" — “"+b.notes+"”"));k.appendChild(info);
     var r=el("div","row"),one=b.slots.length===1;
-    if(b.status==="Pending"){var ac=el("button","btn","Accept");ac.onclick=function(){act(rpc("admin_set_status",{p_id:b.id,p_status:"Confirmed"}),"Confirmed.")};r.appendChild(ac);
+    if(b.status==="Pending"&&pd(b.day)>=today){var ac=el("button","btn","Accept");ac.onclick=function(){act(rpc("admin_set_status",{p_id:b.id,p_status:"Confirmed"}),"Confirmed.")};r.appendChild(ac);
       if(one){var nt=el("button","btn o","New time");nt.onclick=function(){picker(b,k,"New time sent to the client.","admin_propose")};r.appendChild(nt)}
       var dc=el("button","btn o","Decline");dc.onclick=function(){act(rpc("admin_set_status",{p_id:b.id,p_status:"Declined"}),"Declined.")};r.appendChild(dc)}
-    if(b.status==="Confirmed"){if(one){var mv=el("button","btn o","Move");mv.onclick=function(){picker(b,k,"Moved.","admin_move")};r.appendChild(mv)}
+    if(b.status==="Confirmed"&&pd(b.day)>=today){if(one){var mv=el("button","btn o","Move");mv.onclick=function(){picker(b,k,"Moved.","admin_move")};r.appendChild(mv)}
       var cn=el("button","btn o","Cancel");cn.onclick=function(){act(rpc("admin_set_status",{p_id:b.id,p_status:"Cancelled"}),"Cancelled.")};r.appendChild(cn)}
     if(b.status==="New time proposed")r.appendChild(el("small","","Waiting for the client to accept"));
-    k.appendChild(r);thumbs(b,k);c.appendChild(k)})}
+    k.appendChild(r);if(pd(b.day)>=lim7)thumbs(b,k);c.appendChild(k)});if(FILT==="History"){var mo=el("button","btn o","Show 30 more days");mo.onclick=function(){HIST+=30;draw()};c.appendChild(mo);var hn=el("p","cap","Older bookings stay saved in the database.");hn.style.marginTop="12px";c.appendChild(hn)}}
+
+
+function settings(c,today){var card=el("div","card");card.appendChild(el("h2","","Availability"));
+  var s0=new Date(today);s0.setDate(s0.getDate()+WOFF*7);var s1=new Date(s0);s1.setDate(s1.getDate()+6);
+  var nav=el("div","wknav"),pv=el("button","btn o","‹"),nx=el("button","btn o","›");pv.disabled=WOFF===0;nx.disabled=WOFF>=3;pv.onclick=function(){WOFF--;draw()};nx.onclick=function(){WOFF++;draw()};
+  nav.appendChild(pv);nav.appendChild(el("span","",WOFF===0?"This week":fmt(s0)+" – "+fmt(s1)));nav.appendChild(nx);card.appendChild(nav);
+  var wk=el("div","wk");
+  for(var n=0;n<7;n++)(function(n){var d=new Date(s0);d.setDate(d.getDate()+n);var w=WK.indexOf(d.getDay())>-1,r=el("div","rowd");r.appendChild(el("span","dl",fmt(d)));
+    if(!w){var a=el("span","dl","By arrangement");a.style.flex="1";r.appendChild(a)}
+    else SL.forEach(function(t,i){var h=DATA.h.filter(function(x){return x.day===iso(d)&&x.slot===i})[0],b=el("button","sl"+(h?(h.booking_id?" b":" x"):""),t);b.type="button";
+      b.onclick=function(){if(h&&h.booking_id)return;act(rpc(h?"admin_unblock":"admin_block",{p_day:iso(d),p_slot:i}))};r.appendChild(b)});
+    wk.appendChild(r)})(n);card.appendChild(wk);
+  card.appendChild(el("p","cap","Tap a free time to block it (lunch, a day off). Tap a blocked time to open it again. Blocked times disappear for clients."));c.appendChild(card)}
 
 if(A)load();else loginView();
 setInterval(function(){if(A&&!document.hidden)load(true)},30000);
