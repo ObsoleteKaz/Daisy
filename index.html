@@ -26,10 +26,11 @@
       <div class="step" data-s="2"><label>Day</label><div class="days" id="days"></div>
       <p class="note" id="alt" hidden>I usually work Tuesday to Saturday. Other days are by arrangement, so tell me what suits you in the notes and I’ll confirm.</p>
       <div id="slotWrap" hidden><label>Time</label><div class="chips" id="slots"></div><p class="note" id="slotNote" hidden>Two sessions take back-to-back slots, so only times with two free slots show.</p></div></div>
-      <div class="step" data-s="3"><label for="nm">Name</label><input id="nm" autocomplete="name">
-      <label for="ph">Phone</label><input id="ph" type="tel" autocomplete="tel">
-      <label for="em">Email (optional)</label><input id="em" type="email" autocomplete="email">
-      <label for="nt">Notes (optional)</label><input id="nt" placeholder="Design ideas, allergies, or the time that suits you">
+      <div class="step" data-s="3"><label for="nm">Name</label><input id="nm" autocomplete="name" maxlength="80">
+      <label for="ph">Phone</label><input id="ph" type="tel" autocomplete="tel" maxlength="30" placeholder="e.g. 0999 123 456">
+      <label for="em">Email (optional)</label><input id="em" type="email" autocomplete="email" maxlength="120">
+      <label for="nt">Notes (optional)</label><input id="nt" maxlength="500" placeholder="Design ideas, allergies, or the time that suits you">
+      <label for="fi">Design photos (optional, up to 3)</label><input id="fi" type="file" accept="image/*" multiple><p class="cap">Show Hazel the design you want. Only she can see them.</p>
       <p class="err" id="err" role="alert"></p>
       <button class="btn" id="send" style="width:100%">Request booking</button></div>
     </section>
@@ -84,12 +85,32 @@ function buildDays(){$("days").innerHTML="";for(var n=1;n<=DAYS_AHEAD;n++)(funct
   var b=el("button","day"+(w?"":" alt"));b.type="button";b.setAttribute("aria-pressed","false");[[DN[d.getDay()],"small"],[d.getDate(),"b"],[MN[d.getMonth()],"small"]].forEach(function(x){b.appendChild(el(x[1],"",x[0]))});
   b.onclick=function(){S.date=d;S.start=w?null:0;only($("days"),b);$("alt").hidden=w;$("slotWrap").hidden=!w;drawSlots()};$("days").appendChild(b)})()}buildDays();
 
-$("send").onclick=function(){var m="",nm=$("nm").value.trim(),ph=$("ph").value.trim(),em=$("em").value.trim(),nt=$("nt").value.trim();
-  var w=S.date&&WORK.indexOf(S.date.getDay())>-1;
-  if(!S.s1)m="Choose a service.";else if(S.two&&!S.s2)m="Choose your second session.";else if(!S.date)m="Pick a day.";else if(w&&S.start==null)m="Pick a time.";else if(!w&&!nt)m="Tell me what time suits you in the notes.";else if(!nm)m="Add your name.";else if(!ph)m="Add your phone number.";
-  $("err").textContent=m;if(m)return;
+function bad(x,msg){$("err").textContent=msg;if(x){x.classList.add("bad");try{x.scrollIntoView({behavior:"smooth",block:"center"});if(x.focus&&x.tagName==="INPUT")x.focus({preventScroll:true})}catch(e){}}}
+document.addEventListener("input",function(e){if(e.target.classList)e.target.classList.remove("bad")});
+function shrink(f){return new Promise(function(ok,no){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?ok(b):no()},"image/jpeg",.8)};im.onerror=no;im.src=u})}
+function upload(tok,files){return Promise.all(files.map(function(f,i){return shrink(f).then(function(b){return fetch(CFG.SB_URL+"/storage/v1/object/inspo/"+tok+"/"+(i+1)+".jpg",{method:"POST",headers:{apikey:CFG.SB_KEY,Authorization:"Bearer "+CFG.SB_KEY,"Content-Type":"image/jpeg"},body:b})}).then(function(r){return r.ok}).catch(function(){return false})})).then(function(a){return a.every(Boolean)})}
+$("send").onclick=function(){
+  var nm=$("nm").value.trim(),ph=$("ph").value.trim(),em=$("em").value.trim(),nt=$("nt").value.trim(),files=Array.prototype.slice.call($("fi").files||[]);
+  var w=S.date&&WORK.indexOf(S.date.getDay())>-1,digits=ph.replace(/\D/g,"");
+  $("err").textContent="";Array.prototype.forEach.call(document.querySelectorAll(".bad"),function(x){x.classList.remove("bad")});
+  if(!S.s1)return bad($("svc"),"Choose a service.");
+  if(S.two&&!S.s2)return bad($("svc2"),"Choose your second session.");
+  if(!S.date)return bad($("days"),"Pick a day.");
+  if(w&&S.start==null)return bad($("slots"),"Pick a time.");
+  if(!w&&!nt)return bad($("nt"),"That day is by arrangement. Tell me what time suits you in the notes.");
+  if(nm.length<2)return bad($("nm"),"Please enter your name.");
+  if(!/^[+()\d\s-]+$/.test(ph)||digits.length<7||digits.length>15)return bad($("ph"),"Please enter a valid phone number, like 0999 123 456 or +265 999 123 456.");
+  if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return bad($("em"),"That email doesn’t look right. Check it, or leave it empty.");
+  if(files.length>3)return bad($("fi"),"Please choose up to 3 photos.");
   var btn=$("send");btn.disabled=true;btn.textContent="Sending…";
-  rpc("create_booking",{p_name:nm,p_phone:ph,p_email:em||null,p_service:S.s1,p_service2:S.two?S.s2:null,p_notes:w?(nt||null):null,p_day:iso(S.date),p_slot:w?S.start:null,p_preferred:w?null:nt}).then(function(r){var row=Array.isArray(r)?r[0]:r;try{localStorage.setItem("hz_token",row.out_token)}catch(e){}location.href="booking.html?t="+row.out_token}).catch(function(e){btn.disabled=false;btn.textContent="Request booking";var M={slot_taken:"Sorry, that time was just taken. Please pick another.",too_many:"Too many requests. Please try again later or message Hazel.",bad_day:"That day isn’t available. Please pick another."};$("err").textContent=M[e.message]||"Something went wrong. Please try again or message Hazel.";if(e.message==="slot_taken"){S.start=null;loadTaken()}})};
+  rpc("create_booking",{p_name:nm,p_phone:ph,p_email:em||null,p_service:S.s1,p_service2:S.two?S.s2:null,p_notes:w?(nt||null):null,p_day:iso(S.date),p_slot:w?S.start:null,p_preferred:w?null:nt}).then(function(r){
+    var row=Array.isArray(r)?r[0]:r,tok=row.out_token;try{localStorage.setItem("hz_token",tok)}catch(e){}
+    var go=function(ok){location.href="booking.html?t="+tok+(ok?"":"&up=fail")};
+    if(files.length){btn.textContent="Uploading photos…";upload(tok,files).then(go)}else go(true)
+  }).catch(function(e){btn.disabled=false;btn.textContent="Request booking";
+    var M={slot_taken:"Sorry, that time was just taken. Please pick another.",too_many:"Too many requests. Please try again later or message Hazel.",bad_day:"That day isn’t available. Please pick another day.",bad_service:"Please choose a service again."},m=M[e.message];
+    if(!m)m=e instanceof TypeError?"Can’t reach the server. Check your internet and try again.":/check constraint/.test(e.message)?"Some details look invalid. Please check your name and phone number.":"Something went wrong on our side. Please try again or message Hazel.";
+    $("err").textContent=m;if(e.message==="slot_taken"){S.start=null;loadTaken()}})};
 
 setLogo(2);
 /* ---- extras ---- */

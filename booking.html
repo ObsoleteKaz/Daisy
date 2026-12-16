@@ -41,7 +41,7 @@ function draw(b){var c=$("st");c.innerHTML="";
   var time=b.slots.length?SLOTS[b.slots[0]]+(b.slots.length>1?" (2 slots)":""):"By arrangement"+(b.preferred?" · "+b.preferred:"");
   var k=el("div","card"),rows=[["Service",b.service+(b.service2?" + "+b.service2:"")],["Day",fmt(pd(b.day))],["Time",time]];
   if(st==="New time proposed"&&b.proposed_slot!=null)rows.push(["New time",SLOTS[b.proposed_slot]]);rows.push(["Name",b.name]);
-  rows.forEach(function(r){var row=el("div","kv");row.appendChild(el("span","",r[0]));row.appendChild(el("b","",r[1]));k.appendChild(row)});c.appendChild(k);
+  rows.forEach(function(r){var row=el("div","kv");row.appendChild(el("span","",r[0]));row.appendChild(el("b","",r[1]));k.appendChild(row)});c.appendChild(k);if(new URLSearchParams(location.search).get("up")==="fail")c.appendChild(el("p","note","Your booking is in, but your photos didn’t upload. Please send them to Hazel on WhatsApp."));
   var row=el("div","row"),msg=el("p","note");msg.hidden=true;
   if(st==="New time proposed"){var ac=el("button","btn","Accept new time");ac.onclick=function(){ac.disabled=true;rpc("client_accept",{p_token:T}).then(function(){load(true)}).catch(function(){ac.disabled=false;msg.textContent="Something went wrong. Please try again.";msg.hidden=false})};row.appendChild(ac)}
   if(!bad){var ch=el("a","btn o","Ask to change time");ch.href=waLink("Hi Hazel, I’d like to change my booking "+b.ref);ch.style.cssText="text-decoration:none;display:inline-flex;align-items:center";row.appendChild(ch);
