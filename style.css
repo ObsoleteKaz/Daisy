@@ -77,3 +77,8 @@ button:focus-visible,input:focus{outline:3px solid var(--gold);outline-offset:2p
 .draft button[aria-pressed="true"]{background:#e2c27e;color:#2a1218;border-color:#e2c27e}
 main{padding-bottom:110px}
 [hidden]{display:none!important}
+.bad{border-color:#b3261e!important}.chips.bad,.days.bad{outline:2px solid #b3261e;outline-offset:4px;border-radius:14px}input[type=file]{padding:10px 12px;font-size:14px}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin:0 0 18px}.tab{flex:1;border:0;background:transparent;border-radius:999px;padding:10px;font:600 15px "DM Sans",sans-serif;color:var(--mute);cursor:pointer;min-height:44px}.tab[aria-pressed="true"]{background:var(--wine);color:#fff}
+.wknav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-weight:600}.wknav .btn{padding:6px 18px;min-height:40px}.wknav .btn:disabled{opacity:.35}
+.wk .dl{flex:0 0 96px;white-space:nowrap}.card a{color:var(--wine);font-weight:500}.card h2{font-size:26px;margin-bottom:12px}
+@media (min-width:900px){.sl{max-width:140px}}
