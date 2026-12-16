@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hazel: Book your nails</title>
+<meta name="claude:search" content="Clickable prototype of a nail studio website in burgundy and gold. Clients choose a service, pick a free slot, and get a status page. A demo dashboard lets the owner accept or decline requests. Four logo styles can be switched. Uses sample data only.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#faf3ea;--card:#fffaf3;--ink:#2a1218;--mute:#7d6469;--line:#e9d9c6;--wine:#6b1d2f;--gold:#b8914a;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "DM Sans",system-ui,sans-serif}
+.w{max-width:520px;margin:0 auto;padding:0 18px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;max-width:520px;margin:0 auto}
+.logo{color:var(--wine);display:flex;align-items:center;gap:8px;font:600 24px/1 "Cormorant Garamond",serif}
+.logo svg{height:40px;width:auto}
+.logo.l2{font:italic 600 32px/1 "Cormorant Garamond",serif}
+.logo.l4{flex-direction:column;gap:2px;font:500 15px/1 "DM Sans",sans-serif;letter-spacing:.34em;text-transform:uppercase;align-items:flex-start}
+.logo.l4 small{font-size:9px;letter-spacing:.5em;color:var(--gold)}
+.btn{border:0;background:var(--wine);color:var(--on);border-radius:999px;padding:11px 20px;font:600 15px "DM Sans",sans-serif;cursor:pointer;min-height:44px}
+.btn.o{background:transparent;color:var(--wine);border:1.5px solid var(--gold)}
+.hero{background:linear-gradient(160deg,#4a1220,#6b1d2f 55%,#8a2c42);color:#fbeed6;padding:56px 0 48px;text-align:center}
+.hero h1{font:500 clamp(40px,12vw,56px)/1 "Cormorant Garamond",serif;margin:0 0 10px;color:#f1d9a4}
+.hero p{margin:0 auto 24px;max-width:340px;opacity:.9}
+.hero .btn{background:#e2c27e;color:#3b0f1a}
+h2{font:600 30px/1.1 "Cormorant Garamond",serif;margin:0 0 14px;color:var(--wine)}
+section{padding:34px 0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{aspect-ratio:1;border-radius:18px;display:flex;align-items:flex-end;padding:14px;color:#fff;font:600 22px "Cormorant Garamond",serif;background:linear-gradient(150deg,var(--wine),#a8445a)}
+.tile:nth-child(2){background:linear-gradient(150deg,#8a6a2c,#d4b06a)}.tile:nth-child(3){background:linear-gradient(150deg,#3a1520,#6b1d2f)}.tile:nth-child(4){background:linear-gradient(150deg,#b8914a,#6b1d2f)}
+.g3{grid-template-columns:1fr 1fr 1fr}.cell{aspect-ratio:1;border-radius:14px;display:grid;place-items:center}.cell svg{width:42%;opacity:.55}.cap{font-size:13px;color:var(--mute);margin:10px 0 0}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;font-size:15px}
+.rev b{display:block;margin-top:6px;font-size:13px;color:var(--mute);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px;font:inherit;color:inherit}
+.chip[aria-pressed="true"]{background:var(--wine);color:var(--on);border-color:var(--wine)}
+.days{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 12px;padding:2px 18px 8px}
+.day{flex:0 0 62px;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:9px 0;text-align:center;cursor:pointer;line-height:1.2;font:inherit;color:inherit}
+.day b{display:block;font:600 22px "Cormorant Garamond",serif}.day small{display:block;color:var(--mute);font-size:12px}
+.day.alt{border-style:dashed}
+.day[aria-pressed="true"]{background:var(--wine);color:var(--on);border-color:var(--wine)}.day[aria-pressed="true"] small{color:inherit;opacity:.85}
+.chip:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+input,textarea{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:13px 14px;font:inherit;font-size:16px;color:inherit;margin-bottom:14px}
+button:focus-visible,input:focus{outline:3px solid var(--gold);outline-offset:2px}
+.badge{display:inline-block;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;background:#f3e1b8;color:#5c4210}
+.badge.ok{background:#d9ecd5;color:#21501f}.badge.no{background:#f3d3d3;color:#7a1f1f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.err{color:#b3261e;font-size:14px;min-height:20px;margin:0 0 8px}
+.draft{position:fixed;left:0;right:0;bottom:0;background:#2a1218;color:#f1d9a4;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;justify-content:center;flex-wrap:wrap;z-index:9;font-size:13px}
+.draft button{border:1px solid #6b4a52;background:transparent;color:inherit;border-radius:10px;padding:7px 10px;font:inherit;cursor:pointer}
+.draft button[aria-pressed="true"]{background:#e2c27e;color:#2a1218;border-color:#e2c27e}
+main{padding-bottom:110px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="logo" id="logo"></div><button class="btn" data-go="book">Book now</button></header>
+<main>
+<div id="v-home">
+  <div class="hero"><div class="w"><h1>Nails, done beautifully</h1><p>Gel, acrylics, pedicures and lashes. Pick a time that suits you, no sign-up needed.</p><button class="btn" data-go="book">Book your slot</button></div></div>
+  <div class="w">
+    <section><h2>Services</h2><div class="tiles"><div class="tile">Gel</div><div class="tile">Acrylic</div><div class="tile">Pedicure</div><div class="tile">Lashes</div></div></section>
+    <section><h2>Gallery</h2><div class="tiles g3" id="gal"></div><p class="cap">Placeholder tiles. Hazel’s real nail photos go here.</p></section>
+    <section><h2>Reviews</h2><div class="rev">“Sample review goes here. Her real client reviews will replace this.”<b>Client name</b></div><div class="rev">“Another happy client.”<b>Client name</b></div></section>
+    <section id="book"><h2>Book</h2>
+      <label>Service</label><div class="chips" id="svc"></div>
+      <div class="chips"><button class="chip" id="two" aria-pressed="false">+ Add a second session</button></div>
+      <div id="svc2wrap" hidden><label>Second session</label><div class="chips" id="svc2"></div></div>
+      <label>Day</label><div class="days" id="days"></div>
+      <p class="note" id="alt" hidden>I usually work Tuesday to Saturday. Other days are by arrangement, so tell me what suits you in the notes and I’ll confirm.</p>
+      <div id="slotWrap" hidden><label>Time</label><div class="chips" id="slots"></div><p class="note" id="slotNote" hidden>Two sessions take back-to-back slots, so only times with two free slots show.</p></div>
+      <label for="nm">Name</label><input id="nm" autocomplete="name">
+      <label for="ph">Phone</label><input id="ph" type="tel" autocomplete="tel">
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" id="send" style="width:100%">Request booking</button>
+    </section>
+    <section><h2>Find us</h2><div class="card">Map and contact details go here. <b>Questions?</b> <button class="btn o" style="margin-top:8px">Message on WhatsApp</button></div></section>
+  </div>
+</div>
+
+<div id="v-status" class="w" hidden style="padding-top:26px">
+  <h2>Your booking</h2><div class="card" id="stCard"></div>
+  <p class="note">Keep this link. It works on any phone. Lost it? Use <b>Find my booking</b> with your phone and reference code.</p>
+</div>
+
+<div id="v-dash" class="w" hidden style="padding-top:26px">
+  <h2>Her dashboard</h2><p class="note">Demo data. Actions here update the client’s status page.</p><div id="dashList"></div>
+</div>
+</main>
+
+<div class="draft" id="draft"></div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var SV=["Gel","Acrylic","Pedicure","Lashes"], SLOTS=["10:00","12:00","14:00","16:00"], WORK=[2,3,4,5,6];
+var DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var BK=[], mine=null, S={s1:null,s2:null,two:false,date:null,start:null};
+var key=function(d){return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()};
+var fmt=function(d){return DN[d.getDay()]+" "+d.getDate()+" "+MN[d.getMonth()]};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function only(p,b){Array.prototype.forEach.call(p.querySelectorAll("button"),function(c){c.setAttribute("aria-pressed",c===b?"true":"false")})}
+
+/* logos */
+var LOGOS=[
+ function(){return '<svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="20" stroke="#b8914a" stroke-width="2"/><text x="22" y="28" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="19" font-weight="600" fill="#6b1d2f">H</text></svg>'},
+ function(){return 'Hazel'},
+ function(){return '<svg viewBox="0 0 34 44" fill="none"><path d="M17 2C10 2 5 12 5 24c0 10 5 18 12 18s12-8 12-18C29 12 24 2 17 2Z" stroke="#6b1d2f" stroke-width="2.5"/><path d="M12 14c.6-3 2.2-5.5 4-6.6" stroke="#b8914a" stroke-width="2.5" stroke-linecap="round"/></svg><span>Hazel</span>'},
+ function(){return 'Hazel<small>NAILS · LASHES</small>'}
+];
+function setLogo(n){var e=$("logo");e.className="logo "+(n===1?"l2":n===3?"l4":"");e.innerHTML=LOGOS[n]();Array.prototype.forEach.call($("draft").querySelectorAll("[data-logo]"),function(b){b.setAttribute("aria-pressed",+b.dataset.logo===n)})}
+
+/* views */
+function show(v){["home","status","dash"].forEach(function(n){$("v-"+n).hidden=n!==v});if(v==="home")window.scrollTo(0,0);if(v==="status")renderStatus();if(v==="dash")renderDash();
+  Array.prototype.forEach.call($("draft").querySelectorAll("[data-view]"),function(b){b.setAttribute("aria-pressed",b.dataset.view===v)})}
+document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g){show("home");setTimeout(function(){$("book").scrollIntoView()},30)}});
+
+/* chips */
+SV.forEach(function(s){var b=el("button","chip",s);b.type="button";b.setAttribute("aria-pressed","false");b.onclick=function(){S.s1=s;only($("svc"),b)};$("svc").appendChild(b);
+ var c=el("button","chip",s);c.type="button";c.setAttribute("aria-pressed","false");c.onclick=function(){S.s2=s;only($("svc2"),c)};$("svc2").appendChild(c)});
+$("two").onclick=function(){S.two=!S.two;this.setAttribute("aria-pressed",S.two);$("svc2wrap").hidden=!S.two;$("slotNote").hidden=!S.two;if(!S.two)S.s2=null;drawSlots()};
+
+/* availability */
+function takenIdx(d){var t=[];SLOTS.forEach(function(_,i){if((d.getDate()+i*3)%4===0)t.push(i)});BK.forEach(function(b){if(b.k===key(d)&&b.status!=="Declined"&&b.status!=="Cancelled")b.idx.forEach(function(i){t.push(i)})});return t}
+function drawSlots(){var box=$("slots");box.innerHTML="";if(!S.date)return;var need=S.two?2:1,tk=takenIdx(S.date);
+  SLOTS.forEach(function(t,i){var ok=true;for(var j=0;j<need;j++)if(i+j>=SLOTS.length||tk.indexOf(i+j)>-1)ok=false;
+    var b=el("button","chip",t);b.type="button";b.disabled=!ok;b.setAttribute("aria-pressed",S.start===i);b.onclick=function(){S.start=i;only(box,b)};box.appendChild(b)})}
+var today=new Date();today.setHours(0,0,0,0);
+for(var n=1;n<=28;n++)(function(){var d=new Date(today);d.setDate(today.getDate()+n);var w=WORK.indexOf(d.getDay())>-1;
+  var b=el("button","day"+(w?"":" alt"));b.type="button";b.setAttribute("aria-pressed","false");[[DN[d.getDay()],"small"],[d.getDate(),"b"],[MN[d.getMonth()],"small"]].forEach(function(x){b.appendChild(el(x[1],"",x[0]))});
+  b.onclick=function(){S.date=d;S.start=w?null:0;only($("days"),b);$("alt").hidden=w;$("slotWrap").hidden=!w;drawSlots()};$("days").appendChild(b)})();
+
+$("send").onclick=function(){var m="",nm=$("nm").value.trim(),ph=$("ph").value.trim();
+  var w=S.date&&WORK.indexOf(S.date.getDay())>-1;
+  if(!S.s1)m="Choose a service.";else if(S.two&&!S.s2)m="Choose your second session.";else if(!S.date)m="Pick a day.";else if(w&&S.start==null)m="Pick a time.";else if(!nm)m="Add your name.";else if(!ph)m="Add your phone number.";
+  $("err").textContent=m;if(m)return;
+  var idx=w?(S.two?[S.start,S.start+1]:[S.start]):[];
+  var ref="NB-"+Math.random().toString(36).slice(2,6).toUpperCase();
+  mine={ref:ref,name:nm,svc:S.s1+(S.two?" + "+S.s2:""),d:S.date,k:key(S.date),idx:idx,w:w,status:"Pending",time:w?SLOTS[S.start]+(S.two?" (2 slots)":""):"By arrangement"};
+  BK.push(mine);show("status")};
+
+function renderStatus(){var c=$("stCard");c.innerHTML="";if(!mine){c.textContent="No booking yet. Make one on the home page.";return}
+  var cls=mine.status==="Confirmed"?"ok":(mine.status==="Declined"||mine.status==="Cancelled")?"no":"";
+  c.appendChild(el("span","badge "+cls,mine.status));
+  [["Reference",mine.ref],["Service",mine.svc],["Day",fmt(mine.d)],["Time",mine.time],["Name",mine.name]].forEach(function(r){var p=el("p","",r[0]+": ");p.style.margin="8px 0 0";p.appendChild(el("b","",r[1]));c.appendChild(p)});
+  var row=el("div","row");var rs=el("button","btn o","Reschedule");rs.onclick=function(){c.appendChild(el("p","note","Prototype: here the client picks a new slot. Inside 24 hours it would say “Message me on WhatsApp instead”."))};
+  var cn=el("button","btn o","Cancel");cn.onclick=function(){mine.status="Cancelled";renderStatus()};row.appendChild(rs);row.appendChild(cn);c.appendChild(row)}
+
+function renderDash(){var box=$("dashList");box.innerHTML="";
+  var all=[{ref:"NB-7Q2M",name:"Mercy",svc:"Gel",d:new Date(today.getTime()+2*864e5),time:"12:00",status:"Pending",demo:1},{ref:"NB-9X4T",name:"Chikondi + friend",svc:"Acrylic ×2",d:new Date(today.getTime()+3*864e5),time:"14:00",status:"Confirmed",demo:1}].concat(BK);
+  all.forEach(function(b){var c=el("div","card");c.appendChild(el("span","badge "+(b.status==="Confirmed"?"ok":(b.status==="Declined"||b.status==="Cancelled")?"no":""),b.status));
+    c.appendChild(el("p","",""));var p=c.lastChild;p.style.margin="8px 0 0";p.innerHTML="<b></b><br>";p.firstChild.textContent=b.name+" · "+b.svc;p.appendChild(document.createTextNode(fmt(b.d)+" · "+b.time+" · "+b.ref));
+    if(b.status==="Pending"){var r=el("div","row");[["Accept","Confirmed"],["New time","Pending"],["Decline","Declined"]].forEach(function(a){var x=el("button","btn"+(a[0]==="Accept"?"":" o"),a[0]);x.onclick=function(){if(a[0]==="New time"){c.appendChild(el("p","note","Prototype: she picks a new slot and the client sees “New time proposed”."));return}b.status=a[1];renderDash()};r.appendChild(x)});c.appendChild(r)}
+    box.appendChild(c)})}
+
+/* draft bar */
+[["Logo 1","0"],["2","1"],["3","2"],["4","3"]].forEach(function(l,i){var b=el("button","",l[0]);b.dataset.logo=i;b.onclick=function(){setLogo(i)};$("draft").appendChild(b)});
+[["Site","home"],["Status","status"],["Dashboard","dash"]].forEach(function(v){var b=el("button","",v[0]);b.dataset.view=v[1];b.onclick=function(){show(v[1])};$("draft").appendChild(b)});
+var GR=["#6b1d2f,#a8445a","#b8914a,#e6cf9a","#3a1520,#6b1d2f","#8a2c42,#d4b06a","#4a1220,#b8914a","#a8445a,#f1d9a4"];
+GR.forEach(function(g,i){var c=el("div","cell");c.style.background="linear-gradient(150deg,"+g+")";c.innerHTML='<svg viewBox="0 0 34 44" fill="none"><path d="M17 2C10 2 5 12 5 24c0 10 5 18 12 18s12-8 12-18C29 12 24 2 17 2Z" stroke="#fff" stroke-width="2.5"/></svg>';$("gal").appendChild(c)});
+setLogo(0);show("home");
+</script>
+</body>
+</html>
